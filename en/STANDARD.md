@@ -221,6 +221,18 @@ If a specialized contract defines local names, resolve them within their frame. 
 
 **[G26] Bind conditions to their targets.** State what each preservation rule, prohibition, permitted change, uncertainty, or observation condition applies to. A V's `guard` applies to that V. There is no automatically accumulated global guard, frame, or authority. Define a common constraint as an N and reference it explicitly from each applicable V.
 
+To name an action to avoid, put that action in `guard.avoid`. To carry a prohibition forward as a rule, put the whole condition, including the prohibition, in `guard.preserve`. Either form is sufficient. Take the target, action, time limits, and exceptions from the source you are working with.
+
+For example, suppose the source says, “Do not publish the list before the announcement.” Each row shows an entry inside the task’s `guard`.
+
+| Entry | Relation to the source |
+| --- | --- |
+| `avoid:["Publishing the list before the announcement"]` | Matches. Publication is the action to avoid. |
+| `preserve:["The rule against publishing the list before the announcement"]` | Matches. The prohibition is the rule to retain. |
+| `preserve:["Publishing the list before the announcement"]` | Error. Retaining the act of publication reverses the prohibition. |
+
+The source covers publication before the announcement. It leaves publication after the announcement unspecified.
+
 Under the common task contract, bind preservation, avoidance, or openness through explicit references in that V's `guard`. A constraint found via `obj`, `given.material_refs`, or an indirect `relations.requires` edge does not thereby become a command, a global guard, or permission. `guard.preserve` referencing a constraint preserves its explicit condition, scope, and strength. It does not require byte-for-byte copying or execution of its contents; state exact-quotation requirements separately. Automatic transitive traversal of a constraint graph is not a default. A separate traversal contract, if needed, should specify scope, stopping criteria, and conflicts.
 
 A nested object's scope is its parent field. It cannot silently replace an outer condition. A narrower term does not automatically override a wider prohibition; compare actual authorities and terms. A numeric range needs its target, coordinate system where relevant, units, time, and inclusion or exclusion boundaries.
